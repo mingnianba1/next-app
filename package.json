@@ -9,9 +9,12 @@
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "postinstall": "prisma skills sync || exit 0"
   },
   "dependencies": {
+    "@clerk/nextjs": "^7.15.3",
+    "@clerk/ui": "^1.48.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.94.0",
@@ -34,6 +37,7 @@
     "eslint-config-next": "16.5.1",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "prisma": "^7.10.1",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

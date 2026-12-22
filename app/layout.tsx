@@ -1,17 +1,24 @@
-import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google"
 import type { Metadata } from "next";
-import "./globals.css"
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
+import { ClerkProvider } from "@clerk/nextjs";
+import { dark } from "@clerk/ui/themes";
 import { Toaster } from "@/components/ui/sonner";
-import { AppShell } from "@/components/AppShell";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import  AppShell  from "@/components/AppShell";
+import  { UpgradeDialogProvider }  from "@/components/UpgradeDialog";
+import "./globals.css";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'})
-
-const fontMono = Geist_Mono({
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
-  variable: "--font-mono",
-})
+});
 
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+// Headings only; the optical-size axis gives large headings a tighter, more characterful cut.
 const bricolage = Bricolage_Grotesque({
   variable: "--font-display",
   subsets: ["latin"],
@@ -39,23 +46,26 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: ["/social/og-image.png"] },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`dark ${geist.variable} ${fontMono.variable} ${bricolage.variable} h-full antialiased`}
+    // Outpost is dark-only, so Clerk's baseTheme is hardcoded to dark rather than synced to a toggle.
+    <ClerkProvider
+      appearance={{
+        theme: dark,
+        variables: { colorPrimary: "oklch(0.74 0.16 55)" },
+      }}
     >
-      <body className="min-h-full flex flex-col">
-        <TooltipProvider>
-          <AppShell>{children}</AppShell>
-        </TooltipProvider>
-        <Toaster richColors />
-      </body>
-    </html>
-  )
+      <html
+        lang="en"
+        className={`dark ${geistSans.variable} ${geistMono.variable} ${bricolage.variable} h-full antialiased`}
+      >
+        <body className="min-h-full flex flex-col">
+          <TooltipProvider>
+              <AppShell>{children}</AppShell>
+          </TooltipProvider>
+          <Toaster richColors />
+        </body>
+      </html>
+    </ClerkProvider>
+  );
 }
