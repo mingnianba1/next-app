@@ -61,7 +61,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       >
         <body className="min-h-full flex flex-col">
           <TooltipProvider>
+            <UpgradeDialogProvider>
               <AppShell>{children}</AppShell>
+            </UpgradeDialogProvider>
           </TooltipProvider>
           <Toaster richColors />
         </body>
