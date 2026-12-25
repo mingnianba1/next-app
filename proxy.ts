@@ -1,9 +1,7 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 
-// Allowlist the protected surfaces instead of denylisting public ones — matches the
-// pattern from the Forge reference repo, and avoids the sign-in/sign-up pages ever
-// getting caught in their own auth check mid-redirect.
+// 显式列出需要登录保护的路由白名单（而不是排除公开页），避免登录/注册页被自身拦截导致重定向死循环。
 const isProtectedRoute = createRouteMatcher(["/dashboard(.*)", "/workspace(.*)"]);
 
 export default clerkMiddleware(async (auth, req) => {

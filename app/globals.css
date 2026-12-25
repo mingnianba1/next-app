@@ -7,7 +7,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  /* Bind Tailwind's font-sans to the Geist variable next/font actually injects */
+  /* 将 Tailwind 的 font-sans / font-mono 绑定到 next/font 注入的 Geist 字体变量 */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-display);
@@ -49,7 +49,7 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Outpost is dark-mode only, so :root and .dark share one palette — no light variant to maintain. */
+/* Outpost 仅采用深色模式，:root 与 .dark 共用同一套配色变量，无需维护浅色变体。 */
 :root,
 .dark {
   --background: oklch(0.13 0.004 285);
@@ -58,7 +58,7 @@
   --card-foreground: oklch(0.97 0.002 285);
   --popover: oklch(0.18 0.005 285);
   --popover-foreground: oklch(0.97 0.002 285);
-  /* Amber accent — brand color, deliberately not the generic AI-purple */
+  /* 琥珀色品牌主色调（区别于常见的 AI 紫色） */
   --primary: oklch(0.74 0.16 55);
   --primary-foreground: oklch(0.15 0.02 55);
   --secondary: oklch(0.24 0.006 285);
@@ -106,16 +106,14 @@
     font-family: var(--font-heading);
   }
 
-  /* Doc headings belong to the document, so they keep the editor's own font. */
+  /* 文档编辑器内的标题遵循编辑器自身字体，不套用站点头图字体。 */
   .bn-container :is(h1, h2, h3) {
     font-family: inherit;
   }
 }
 
-/* Topographic contours (public/textures/topo.svg): Outpost's background identity, a nod to
-   mapping unknown territory. Opt-in per section, never over the doc or canvas editors.
-   The SVG is used as a mask over a color gradient, so lines glow amber at the center and cool to grey
-   at the edges; a second mask layer fades the whole map out softly. */
+/* 等高线背景纹理（public/textures/topo.svg）：Outpost 的标志性视觉元素，仅用于落地页区块，不叠加在编辑器上。
+   利用 SVG 作为渐变遮罩，使线条在中心泛出琥珀暖光、向边缘渐变为冷灰，再用第二层径向遮罩柔和淡出边缘。 */
 @utility topo-bg {
   position: relative;
   isolation: isolate;
@@ -141,8 +139,7 @@
   }
 }
 
-/* Registration marks: small amber corner ticks just outside an element, like the crop marks on a
-   printed map sheet. Put it on a wrapper, since an overflow-hidden element would clip them. */
+/* 四角定位标（类似印刷地图的裁切十字线）：须加在外层容器上，避免被 overflow-hidden 裁掉。 */
 @utility survey-frame {
   position: relative;
 
@@ -166,9 +163,8 @@
   }
 }
 
-/* Scroll-linked tilt: starts leaning back from the top, shifted up to close the gap the tilt
-   opens above it, and settles flat into its normal position over the first 500px of scroll. Pure CSS (scroll-driven animations); browsers without support, and anyone who
-   prefers reduced motion, just see it flat. */
+/* 滚动联动 3D 倾斜动画：初始向后倾斜并略微上移，页面向下滚动前 500px 期间平滑放平。
+   纯 CSS 滚动驱动动画实现；不支持该特性的浏览器或开启“减弱动态效果”的用户直接显示平放状态。 */
 @keyframes scroll-tilt {
   from {
     transform: perspective(1400px) translateY(-70px) rotateX(22deg) scale(0.96);

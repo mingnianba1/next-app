@@ -9,7 +9,7 @@ import { AUDIENCES, STEPS, SURFACES } from "./_data/landing";
 export default function Home() {
   return (
     <div className="flex flex-1 flex-col">
-      {/* Hero, over the topographic contours that give Outpost its look */}
+      {/* 首屏 Hero 区域，使用 Outpost 标志性的等高线背景（topo-bg） */}
       <section className="topo-bg px-6 pt-10 pb-24 md:px-10 md:pt-16">
         <MapAnnotations />
         <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
@@ -37,10 +37,9 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Product walkthrough. Muted + playsInline are required for autoplay on mobile; WebM is
-            smaller, with MP4 as the fallback for browsers without VP9. */}
+        {/* 产品演示视频：移动端自动播放必须带 muted + playsInline；优先加载更小的 WebM，MP4 作为兼容兜底。 */}
         <div className="survey-frame scroll-tilt mx-auto mt-16 max-w-5xl">
-          {/* A slightly narrower frame than the 16:9 video, so object-cover trims the sides. */}
+          {/* 容器比例略窄于 16:9，配合 object-cover 裁掉视频左右多余边缘。 */}
           <div className="aspect-16/9.25 overflow-hidden rounded-2xl border border-white/10 bg-card shadow-2xl shadow-black/40">
             <video
               autoPlay
@@ -58,7 +57,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Social proof — short and factual since there's no real customer logos yet at early access */}
+      {/* 适用人群条：早期抢先体验阶段没有客户 Logo，用简短直观的受众标签替代 */}
       <section className="border-t border-white/10 px-6 py-10 md:px-10">
         <div className="mx-auto flex max-w-5xl flex-col items-center gap-8 text-center sm:flex-row sm:justify-between sm:text-left">
           <p className="text-sm text-muted-foreground">
@@ -72,8 +71,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Canvas + docs + team — the proof that this is a "workspace," not just a canvas app.
-          The rows' copy lives in _data/landing.ts. */}
+      {/* 三大工作面（画布 + 文档 + 团队看板）：文案数据统一存放在 _data/landing.ts 中 */}
       <section
         id="product"
         className="border-t border-white/10 px-6 py-24 md:px-10"
@@ -106,7 +104,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* How it works — sets expectations for the shape-by-shape drawing before the CTA */}
+      {/* 工作原理三步流程：展示 AI 逐步绘制与协作的过程 */}
       <section
         id="how-it-works"
         className="border-t border-white/10 px-6 py-24 md:px-10"
@@ -130,7 +128,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Pricing: the same plans, prices and checkout as the pricing page, straight from Clerk */}
+      {/* 定价区：复用 PricingPlans 组件，直接同步 Clerk 后台套餐与结账抽屉 */}
       <section
         id="pricing"
         className="border-t border-white/10 px-6 py-24 md:px-10"
@@ -147,7 +145,7 @@ export default function Home() {
         <PricingPlans />
       </section>
 
-      {/* Closing CTA, back over the map so the page opens and closes on it */}
+      {/* 底部行动号召（CTA），再次呼应开头的等高线地图背景 */}
       <section className="topo-bg border-t border-white/10 px-6 py-28 md:px-10">
         <MapAnnotations />
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
@@ -215,13 +213,13 @@ function SurfaceRow({
           ))}
         </ul>
       </div>
-      {/* Static mock UI for each surface */}
+      {/* 每个工作面对应的静态示意 UI */}
       <div className="flex-1">{visual}</div>
     </div>
   );
 }
 
-// Map-legend style eyebrow above a heading, matching the corner annotations.
+// 地图图例风格的区块眉标，与页面四角的坐标装饰呼应。
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
     <p className="mb-4 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-primary/80">
@@ -242,7 +240,7 @@ function Step({
 }) {
   return (
     <div>
-      {/* Waypoint on a dashed trail, so the steps read as one route */}
+      {/* 虚线路线上的航点编号，让三个步骤呈现连贯路径感 */}
       <div className="flex items-center gap-3">
         <span className="flex size-6 shrink-0 items-center justify-center rounded-full border border-primary/60 font-mono text-[10px] text-primary">
           {number}

@@ -1,5 +1,4 @@
-// Static mock UIs for the landing page's "three surfaces" section — not interactive,
-// just enough visual detail to read as a real product screen rather than an empty box.
+// 落地页三大工作面（Canvas / Docs / Team board）的静态示意界面：仅做视觉展示，无交互逻辑。
 
 export function CanvasMock() {
   return (
@@ -51,8 +50,7 @@ export function DocsMock() {
   );
 }
 
-// Mirrors the real dashboard board: four status columns of workspace cards, with teammate
-// avatars on the cards someone is working in right now.
+// 模拟真实看板的四列工作区卡片，带彩色圆点表示当前正在实时协作的队友。
 export function BoardMock() {
   const columns = [
     { title: "Planning", cards: [{ live: null }, { live: null }] },

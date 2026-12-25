@@ -7,8 +7,8 @@ import { Show, SignInButton, SignUpButton, UserButton, OrganizationSwitcher, use
 import { Button } from "@/components/ui/button";
 import { PlanButton } from "@/components/PlanButton";
 
-// Shared across every route (root layout). The landing page gets its section links and a way into
-// the app; inside the app, the logo leads home to the dashboard and the plan button takes its place.
+// 全站共用的顶部导航栏（挂载在根布局）。首页展示锚点导航与进入入口；
+// 进入应用内部后，点击 Logo 返回仪表盘，右侧由 Dashboard 按钮切换为套餐用量胶囊 PlanButton。
 export function SiteHeader() {
   const pathname = usePathname();
   const { isSignedIn } = useAuth();
@@ -27,8 +27,8 @@ export function SiteHeader() {
         </nav>
       )}
       <div className="flex items-center gap-3">
-        {/* <Show> swaps branches once Clerk resolves the session, so the header reflects real auth state */}
-        {/* Modal mode opens Clerk's form over the page; /sign-in and /sign-up stay for redirects. */}
+        {/* <Show> 会在 Clerk 解析完登录会话后自动切换分支，实时反映当前登录状态。 */}
+        {/* mode="modal" 在当前页面弹出登录/注册框；独立路由 /sign-in 和 /sign-up 仍保留供重定向使用。 */}
         <Show when="signed-out">
           <SignInButton mode="modal">
             <Button variant="ghost" size="sm">Sign in</Button>
@@ -38,8 +38,7 @@ export function SiteHeader() {
           </SignUpButton>
         </Show>
         <Show when="signed-in">
-          {/* Membership-optional: hidePersonal=false lets a solo user stay on their personal
-              account instead of being forced to create/join an org. */}
+          {/* 组织成员可选模式：不隐藏个人账号，让个人用户可以留在个人空间，不被强制创建或加入组织。 */}
           <OrganizationSwitcher afterCreateOrganizationUrl="/dashboard" afterSelectOrganizationUrl="/dashboard" />
           {isLandingPage ? (
             <Button asChild size="sm">

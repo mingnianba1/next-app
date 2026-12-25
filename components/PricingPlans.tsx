@@ -15,7 +15,7 @@ const TABS: { value: PayerType; label: string }[] = [
   { value: "organization", label: "Team" },
 ];
 
-// Seat-based plans price per member; everything else is a flat monthly fee.
+// 按席位计费的组织套餐显示“每人/月”；其余付费套餐显示固定月费；免费版显示 $0 forever。
 function planPrice(plan: Plan) {
   const seatFee = plan.unitPrices?.find((u) => u.name === "seats")?.tiers[0]?.feePerBlock;
   if (seatFee && seatFee.amount > 0) {
@@ -27,16 +27,15 @@ function planPrice(plan: Plan) {
   return { amount: "$0", unit: "forever" };
 }
 
-// Free first, then paid plans from cheapest to most expensive.
+// 排序规则：免费套餐排最前，付费套餐按价格从低到高排列。
 function sortPlans(plans: Plan[]) {
   const cost = (plan: Plan) =>
     plan.isDefault ? -1 : (plan.unitPrices?.[0]?.tiers[0]?.feePerBlock.amount ?? plan.fee?.amount ?? 0);
   return [...plans].sort((a, b) => cost(a) - cost(b));
 }
 
-// Shared by the landing page and the upgrade dialog. Plans, prices and features
-// come from the Clerk dashboard. Paid cards open Clerk's checkout drawer; team plans charge the
-// active organization. `onCheckoutStart` lets a container (like a dialog) close before it opens.
+// 首页定价区与全站升级弹窗共用的套餐卡片组件：套餐、价格与权益列表均直接拉取自 Clerk 后台。
+// 点击付费按钮弹出 Clerk 结账抽屉；团队套餐面向当前激活组织计费；onCheckoutStart 用于在结账前先关闭外层弹窗。
 export function PricingPlans({
   title,
   description,
@@ -48,7 +47,7 @@ export function PricingPlans({
 }) {
   const { isSignedIn, orgId } = useAuth();
   const [tab, setTab] = useState<PayerType | null>(null);
-  // Until the visitor picks a tab, show the plans for where they currently are.
+  // 用户手动切换标签前，默认展示当前所处身份（组织或个人）对应的套餐列表。
   const payerType = tab ?? (orgId ? "organization" : "user");
 
   const { data: plans, isLoading } = usePlans({ for: payerType, pageSize: 10 });
@@ -60,11 +59,11 @@ export function PricingPlans({
     subscription?.subscriptionItems.filter((item) => item.status === "active").map((item) => item.plan.id)
   );
   const sortedPlans = sortPlans(plans ?? []);
-  // Only the entry-level paid plan (Pro, or Team) is highlighted, not every paid tier.
+  // 只高亮推荐入门付费档（Pro 或 Team），而不是给所有付费卡片都高亮。
   const featuredPlanId = sortedPlans.find((plan) => !plan.isDefault)?.id;
 
   return (
-    // w-full: inside a grid (like the dialog), mx-auto alone would shrink this to fit its content.
+    // 加上 w-full：放在弹窗等 grid 容器内时，仅靠 mx-auto 会导致宽度被内容撑缩。
     <div className="mx-auto w-full max-w-5xl">
       {title && (
         <div className="mb-8 text-center">
@@ -106,7 +105,7 @@ export function PricingPlans({
                       : "border-white/10 bg-white/2"
                   }`}
                 >
-                  {/* Sits centered on the card's top border. */}
+                  {/* 居中压在卡片顶部边框上的推荐角标。 */}
                   {isFeatured && payerType === "organization" && (
                     <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-3 py-1 text-xs font-medium text-primary-foreground shadow-lg shadow-primary/20">
                       Popular
@@ -192,7 +191,7 @@ function PlanAction({
     if (!orgId) {
       return <Note>Select or create a team in the header to upgrade it.</Note>;
     }
-    // Clerk only lets members with the billing permission (admins by default) manage the plan.
+    // Clerk 只允许拥有计费管理权限的成员（默认管理员）为组织升级套餐。
     if (!has?.({ permission: "org:sys_billing:manage" })) {
       return <Note>Ask an admin of {organization?.name ?? "your team"} to upgrade.</Note>;
     }
@@ -205,7 +204,7 @@ function PlanAction({
           Upgrading <span className="text-foreground">{organization.name}</span>
         </p>
       )}
-      {/* CheckoutButton runs this button's onClick first, then opens Clerk's checkout drawer. */}
+      {/* CheckoutButton 会先触发内部 Button 的 onClick（关闭外层弹窗），再弹出 Clerk 结账抽屉。 */}
       <CheckoutButton planId={plan.id} planPeriod="month" for={payerType}>
         <Button size="lg" variant={isFeatured ? "default" : "outline"} className="w-full" onClick={onCheckoutStart}>
           Upgrade to {plan.name}

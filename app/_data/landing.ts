@@ -1,11 +1,11 @@
 import { LayoutGrid, FileText, KanbanSquare } from "lucide-react";
 import { CanvasMock, DocsMock, BoardMock } from "../_components/SurfaceVisuals";
 
-// Static copy for the landing page, kept out of the markup so it's easy to edit.
+// 落地页静态文案数据，与页面排版解耦，方便集中修改。
 
 export const AUDIENCES = ["Product teams", "Founders", "Solo builders", "Design agencies", "Consultants"];
 
-// Rows alternate image side so the section doesn't read as a flat repeating grid.
+// 三大工作面配置：渲染时左右交替排布，避免视觉单调。
 export const SURFACES = [
   {
     icon: LayoutGrid,

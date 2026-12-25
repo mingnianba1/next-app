@@ -1,6 +1,7 @@
 import { currentUser } from '@clerk/nextjs/server'
 import { prisma } from '@/lib/prisma';
 
+// 检查当前 Clerk 登录用户是否已同步到数据库；首次登录时自动在 User 表创建记录。
 async function CheckUser(){
   const user = await currentUser()
   if(!user) return null

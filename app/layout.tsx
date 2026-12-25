@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// Headings only; the optical-size axis gives large headings a tighter, more characterful cut.
+// 标题专用字体：开启 opsz（光学尺寸轴）让大标题字形更紧凑有辨识度。
 const bricolage = Bricolage_Grotesque({
   variable: "--font-display",
   subsets: ["latin"],
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     apple: "/apple-icon.png",
   },
   manifest: "/manifest.json",
-  // Link previews (Slack, X, iMessage...). On Vercel, Next fills in the site URL for these paths.
+  // 社交平台分享链接预览卡片（Slack、X、iMessage 等），部署到 Vercel 后 Next 会自动补全站点域名。
   openGraph: {
     title: "Outpost: Agentic Workspace",
     description:
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // Outpost is dark-only, so Clerk's baseTheme is hardcoded to dark rather than synced to a toggle.
+    // Outpost 仅支持深色模式，因此 Clerk 主题直接固定为 dark，无需跟随主题切换。
     <ClerkProvider
       appearance={{
         theme: dark,

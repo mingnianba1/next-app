@@ -1,5 +1,5 @@
-// Corner labels in the style of a printed survey map, layered over a `topo-bg` section.
-// Purely decorative, so hidden from screen readers and on small screens.
+// 测绘地图风格的四角坐标装饰，叠加在 topo-bg 区块上。
+// 纯视觉装饰，对读屏器隐藏，小屏设备不显示。
 export function MapAnnotations() {
   const label = "font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60";
 

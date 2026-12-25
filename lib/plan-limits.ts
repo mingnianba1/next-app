@@ -1,10 +1,10 @@
-// Free-plan limits and the upgrade dialog's messages, shared by server checks and client UI.
-// Paid limits come from Clerk plan features (see lib/billing.ts).
+// 免费版额度限制与升级弹窗提示文案，供服务端校验和客户端 UI 共用。
+// 付费版额度来自 Clerk 套餐的 Feature 配置（详见 lib/billing.ts）。
 
 export const FREE_WORKSPACE_LIMIT = 3;
 export const FREE_MONTHLY_PROMPTS = 20;
 
-// Returned by /api/agent when the owner's monthly prompts are used up.
+// 本月 AI 提问次数用尽时，/api/agent 接口返回的错误标识。
 export const PROMPT_LIMIT_ERROR = "prompt_limit_reached";
 
 export const UPGRADE_REASONS = {
